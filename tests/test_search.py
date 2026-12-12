@@ -17,3 +17,8 @@ def test_waterkloof_one_bed_under_1_million():
     results = find_matches(listings, 1000000, "Waterkloof", 1)
     ids = [listing["listing_id"] for listing in results]
     assert ids == []
+
+def test_hatfield_two_bed_at_895000():
+    results = find_matches(listings, 895000, "Hatfield", 2)
+    ids = [listing["listing_id"] for listing in results]
+    assert ids == ["FAKE-001"]
