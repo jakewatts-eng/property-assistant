@@ -22,3 +22,8 @@ def test_hatfield_two_bed_at_895000():
     results = find_matches(listings, 895000, "Hatfield", 2)
     ids = [listing["listing_id"] for listing in results]
     assert ids == ["FAKE-001"]
+
+def test_suburb_ignores_case_and_spaces():
+    results = find_matches(listings, 1100000, "  hatFIELD ", 2)
+    ids = [listing["listing_id"] for listing in results]
+    assert ids == ["FAKE-001", "FAKE-010"]
