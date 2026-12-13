@@ -4,7 +4,12 @@ from assistant.search import find_matches
 from assistant.ai import describe_matches
 from assistant.guard import prices_are_valid
 
-budget = parse_budget(input("What's your budget? "))
+budget = None
+while budget is None:
+    budget = parse_budget(input("What's your budget? "))
+    if budget is None:
+        print("Sorry i couldn't read that, please enter a correct budget")
+
 suburb = input("What suburb are you looking for? ")
 bedrooms = int(input("How many bedrooms are you looking for? "))
 
