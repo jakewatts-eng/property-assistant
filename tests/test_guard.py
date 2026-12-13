@@ -13,3 +13,6 @@ def test_made_up_price_fails():
 
 def test_budget_is_allowed():
     assert prices_are_valid("Within your R1,100,000 budget", FAKE_MATCHES, 1100000)
+
+def test_second_price_made_up_fails():
+    assert not prices_are_valid("R895,000 or R850,000", FAKE_MATCHES, 1100000)

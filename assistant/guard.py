@@ -14,4 +14,4 @@ def prices_are_valid(reply, matches, budget):
     for  price in find_prices(reply):
         if price not in allowed:
             return False
-        return True
+    return True
