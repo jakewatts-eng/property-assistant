@@ -8,3 +8,10 @@ def find_matches(listings, budget, suburb, min_bedrooms):
              and int(listing["bedrooms"])>=min_bedrooms):
             matches.append(listing)
     return matches
+
+def by_price(listing):
+    return int(listing["price_zar"])
+
+def top_matches(matches, count=3):
+    sorted_matches = sorted(matches, key=by_price)
+    return sorted_matches[:count]

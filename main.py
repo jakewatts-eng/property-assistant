@@ -1,6 +1,6 @@
 from assistant.listings import load_listings
 from assistant.parsing import parse_budget, parse_bedrooms
-from assistant.search import find_matches
+from assistant.search import find_matches,top_matches
 from assistant.ai import describe_matches
 from assistant.guard import prices_are_valid
 
@@ -20,6 +20,7 @@ while bedrooms is None:
 listings = load_listings("data/listings.csv")
 
 matches = find_matches(listings, budget, suburb, bedrooms)
+matches = top_matches(matches)
 reply = "Only R850000!"
 print(len(matches), "matches")
 #reply = describe_matches(matches, budget, suburb, bedrooms)

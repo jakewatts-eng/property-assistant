@@ -1,5 +1,5 @@
 from assistant.listings import load_listings
-from assistant.search import find_matches
+from assistant.search import find_matches,top_matches
 
 listings = load_listings("tests/sample_listings.csv")
 
@@ -27,3 +27,30 @@ def test_suburb_ignores_case_and_spaces():
     results = find_matches(listings, 1100000, "  hatFIELD ", 2)
     ids = [listing["listing_id"] for listing in results]
     assert ids == ["FAKE-001", "FAKE-010"]
+
+FOUR_LISTINGS = [
+    {"listing_id": "A", "price_zar": "1200000"},
+    {"listing_id": "B", "price_zar": "800000"},
+    {"listing_id": "C", "price_zar": "950000"},
+    {"listing_id": "D", "price_zar": "1500000"},
+]
+
+
+def ids(listings):
+    return [listing["listing_id"] for listing in listings]
+
+
+def test_top_matches_cheapest_three():
+    assert ids(top_matches(FOUR_LISTINGS)) == ["B", "C", "A"]
+
+
+def test_top_matches_custom_count():
+    assert ids(top_matches(FOUR_LISTINGS, 1)) == ["B"]
+
+
+def test_top_matches_fewer_than_three():
+    assert ids(top_matches(FOUR_LISTINGS[:2])) == ["B", "A"]
+
+
+def test_top_matches_empty():
+    assert top_matches([]) == []
