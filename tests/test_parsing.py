@@ -1,4 +1,4 @@
-from assistant.parsing import parse_budget,parse_bedrooms
+from assistant.parsing import parse_budget,parse_bedrooms, is_yes
 
 def test_plain_number():
     assert parse_budget("1200000") == 1200000
@@ -46,3 +46,18 @@ def test_bedrooms_word_is_none():
 
 def test_bedrooms_empty_is_none():
     assert parse_bedrooms("") is None
+
+def test_is_yes_plain():
+    assert is_yes("yes") is True
+
+
+def test_is_yes_messy():
+    assert is_yes("  Yebo! ") is True
+
+
+def test_is_yes_no():
+    assert is_yes("no") is False
+
+
+def test_is_yes_starts_with_y_but_means_no():
+    assert is_yes("why do you need my number?") is False

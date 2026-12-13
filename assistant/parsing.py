@@ -1,3 +1,5 @@
+YES_WORDS = ("yes", "y", "yeah", "yep", "yebo", "ja", "sure", "ok", "okay")
+
 def parse_budget(text):
     clean_text = text.strip().lower()
     clean_text = clean_text.replace("r", "").replace(" ","")
@@ -33,3 +35,6 @@ def parse_bedrooms(text):
         return int(text)
     except ValueError:
         return None
+
+def is_yes(text):
+    return text.strip(" .!").lower() in YES_WORDS
