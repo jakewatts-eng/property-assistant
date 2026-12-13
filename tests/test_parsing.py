@@ -61,3 +61,17 @@ def test_is_yes_no():
 
 def test_is_yes_starts_with_y_but_means_no():
     assert is_yes("why do you need my number?") is False
+
+def test_is_yes_please():
+    assert is_yes("Yes please") is True
+
+
+def test_is_yes_with_comma():
+    assert is_yes("ok, thank you!") is True
+
+
+def test_is_yes_but_question():
+    assert is_yes("yes but why do you need my number") is False
+
+def test_is_yes_empty():
+    assert is_yes("") is False

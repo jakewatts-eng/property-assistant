@@ -1,5 +1,5 @@
 YES_WORDS = ("yes", "y", "yeah", "yep", "yebo", "ja", "sure", "ok", "okay")
-
+FILLER_WORDS = ("please", "thanks", "thank", "you", "sure", "ok")
 def parse_budget(text):
     clean_text = text.strip().lower()
     clean_text = clean_text.replace("r", "").replace(" ","")
@@ -37,4 +37,13 @@ def parse_bedrooms(text):
         return None
 
 def is_yes(text):
-    return text.strip(" .!").lower() in YES_WORDS
+    text = text.strip(" .!").lower().replace(",", "")
+    words = text.split()
+    if not words:
+        return False
+    if words[0]  not in YES_WORDS:
+        return False
+    for word in words[1:]:
+        if word not in FILLER_WORDS:
+            return False
+    return True

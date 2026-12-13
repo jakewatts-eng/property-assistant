@@ -1,8 +1,14 @@
 from assistant.listings import load_listings
-from assistant.parsing import parse_budget, parse_bedrooms
+from assistant.parsing import parse_budget, parse_bedrooms, is_yes
 from assistant.search import find_matches,top_matches
 from assistant.ai import describe_matches
 from assistant.guard import prices_are_valid
+
+CONSENT_QUESTION = (
+    "To pass your enquiry on, I need your name and phone number. "
+    "They will only be shared with the agent so they can contact you "
+    "about properties, and you can ask for them to be deleted at any time. "
+    "Is that OK? ")
 
 budget = None
 while budget is None:
@@ -34,7 +40,16 @@ if matches:
 else:
     answer = input("Sorry, none of our current listings match that search. "
     "Would you like the agent to contact you about similar properties? ")
-    if answer.strip().lower() in ("yes", "y"):
-        print("Thank you, the agent will be in touch shortly.")
+    if is_yes(answer):
+        if is_yes(input(CONSENT_QUESTION)):
+            name = input("Please enter your name: ")
+            number = input("Please enter your number: ")
+
+            print(f"""New lead:{name} No.:{number} 
+                Looking for a property in {suburb} with {bedrooms} bedrooms
+                with a budget of {budget}""")
+            print("Thank you, the agent will be in touch shortly.")
+        else:
+            print("Thank you, nothing collected.")
     else:
         print("Thank you, let us know if you have any further questions.")
