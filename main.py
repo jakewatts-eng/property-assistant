@@ -1,5 +1,5 @@
 from assistant.listings import load_listings
-from assistant.parsing import parse_budget
+from assistant.parsing import parse_budget, parse_bedrooms
 from assistant.search import find_matches
 from assistant.ai import describe_matches
 from assistant.guard import prices_are_valid
@@ -11,7 +11,11 @@ while budget is None:
         print("Sorry i couldn't read that, please enter a correct budget")
 
 suburb = input("What suburb are you looking for? ")
-bedrooms = int(input("How many bedrooms are you looking for? "))
+bedrooms = None
+while bedrooms is None:
+    bedrooms = parse_bedrooms(input("How many bedrooms are you looking for? "))
+    if bedrooms is None:
+        print("Sorry i couldn't read that, please enter a number of bedrooms")
 
 listings = load_listings("data/listings.csv")
 

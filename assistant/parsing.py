@@ -25,3 +25,11 @@ def parse_budget(text):
         return round(float(clean_text)*multiplier)
     except ValueError:
         return None
+
+def parse_bedrooms(text):
+    text = text.strip().lower()
+    text = text.replace("bedrooms", "").replace("bedroom","")
+    try:
+        return int(text)
+    except ValueError:
+        return None
