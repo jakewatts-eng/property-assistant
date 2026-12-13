@@ -1,4 +1,4 @@
-from assistant.parsing import parse_budget
+from assistant.parsing import parse_budget,parse_bedrooms
 
 def test_plain_number():
     assert parse_budget("1200000") == 1200000
@@ -35,3 +35,14 @@ def test_comma_as_decimal_with_m():
 
 def test_comma_as_decimal_with_k():
     assert parse_budget("950,5k") == 950500
+
+def test_bedrooms_with_spaces():
+    assert parse_bedrooms(" 3 ") == 3
+
+
+def test_bedrooms_word_is_none():
+    assert parse_bedrooms("two") is None
+
+
+def test_bedrooms_empty_is_none():
+    assert parse_bedrooms("") is None
