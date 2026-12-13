@@ -3,6 +3,7 @@ from assistant.parsing import parse_budget, parse_bedrooms, is_yes
 from assistant.search import find_matches,top_matches
 from assistant.ai import describe_matches
 from assistant.guard import prices_are_valid
+from assistant.lead import save_lead
 
 CONSENT_QUESTION = (
     "To pass your enquiry on, I need your name and phone number. "
@@ -45,9 +46,7 @@ else:
             name = input("Please enter your name: ")
             number = input("Please enter your number: ")
 
-            print(f"""New lead:{name} No.:{number} 
-                Looking for a property in {suburb} with {bedrooms} bedrooms
-                with a budget of {budget}""")
+            save_lead("data/leads.csv", name, number, suburb, bedrooms, budget)
             print("Thank you, the agent will be in touch shortly.")
         else:
             print("Thank you, nothing collected.")
