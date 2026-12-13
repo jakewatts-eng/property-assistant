@@ -8,7 +8,7 @@ budget = None
 while budget is None:
     budget = parse_budget(input("What's your budget? "))
     if budget is None:
-        print("Sorry i couldn't read that, please enter a correct budget")
+        print("Sorry I couldn't read that, please enter a correct budget")
 
 suburb = input("What suburb are you looking for? ")
 bedrooms = None
@@ -35,6 +35,6 @@ else:
     answer = input("Sorry, none of our current listings match that search. "
     "Would you like the agent to contact you about similar properties? ")
     if answer.strip().lower() in ("yes", "y"):
-        print("Thank you, the agent will be in touch shortly")
+        print("Thank you, the agent will be in touch shortly.")
     else:
-        print("Thank you, let us know you if you have any further questions")
+        print("Thank you, let us know if you have any further questions.")
