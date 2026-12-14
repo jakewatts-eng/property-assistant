@@ -11,6 +11,15 @@ CONSENT_QUESTION = (
     "about properties, and you can ask for them to be deleted at any time. "
     "Is that OK? ")
 
+def handover(suburb, bedrooms, budget):
+    if is_yes(input(CONSENT_QUESTION)):
+        name = input("Please enter your name: ")
+        number = input("Please enter your number: ")
+        save_lead("data/leads.csv", name, number, suburb, bedrooms, budget)
+        print("Thank you, the agent will be in touch shortly.")
+    else:
+        print("No problem, we haven't saved any of your details. Feel free to ask again any time.")
+
 budget = None
 while budget is None:
     budget = parse_budget(input("What's your budget? "))
@@ -38,17 +47,15 @@ if matches:
         response = reply
 
     print(response)
+    if is_yes(input("Would you like to book a viewing with the agent? ")):
+        handover(suburb, bedrooms, budget)
+    else:
+        print("No problem, we haven't saved any of your details." \
+            " Feel free to ask again any time.")
 else:
     answer = input("Sorry, none of our current listings match that search. "
     "Would you like the agent to contact you about similar properties? ")
     if is_yes(answer):
-        if is_yes(input(CONSENT_QUESTION)):
-            name = input("Please enter your name: ")
-            number = input("Please enter your number: ")
-
-            save_lead("data/leads.csv", name, number, suburb, bedrooms, budget)
-            print("Thank you, the agent will be in touch shortly.")
-        else:
-            print("Thank you, nothing collected.")
+        handover(suburb, bedrooms, budget)
     else:
         print("Thank you, let us know if you have any further questions.")
