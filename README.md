@@ -1,10 +1,13 @@
 # Property Assistant
 
-An AI assistant for real estate agents that replies to buyers' enquiries immediately, so agents don't lose buyers due to slow responses. It's currently a working console prototype.
+An AI assistant for real estate agents that replies to buyers' enquiries immediately, so agents don't lose buyers due to slow responses.
+
+**Built with:** Python, Google Gemini API, pytest  
+**Status:** working console prototype, 39 tests passing. WhatsApp version next.
 
 ## Why I built it
 
-Real estate agents are super busy business people and won't always be able to respond to the buyers enquiries straight away, which is why this tool was built to prevent the agents from losing early buyers and gives the buyers an answer straight away.
+Estate agents are busy and can't always reply to an enquiry straight away. A buyer who waits often moves on to another agent. This assistant answers in seconds, any time of day, and hands serious buyers to the agent with their consent.
 
 ## What it does
 
