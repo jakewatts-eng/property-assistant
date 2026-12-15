@@ -1,6 +1,7 @@
 # Property Assistant
 
 An AI assistant for real estate agents that replies to buyers' enquiries immediately, so agents don't lose buyers due to slow responses. It's currently a working console prototype.
+
 ## Why I built it
 
 Real estate agents are super busy business people and won't always be able to respond to the buyers enquiries straight away, which is why this tool was built to prevent the agents from losing early buyers and gives the buyers an answer straight away.
@@ -37,13 +38,12 @@ python3 -m pytest
 ## What I learned
 
 - AI can't be trusted with facts like prices so I wrote a regex check that compares
-  every price in the AI's reply and shows a safe message if any price doesn't match
-  if any of the listings don't match the matched listings prices.
+  every price in the AI's reply and shows a safe message if any price doesn't match.
 - Real users type messy input. I found that "R1,2mil" was being read as 12 million
   instead of 1.2 million, because South Africans frequently use a decimal comma. I wrote a test for it first, then fixed it.
 - Writing tests before fixing a bug. The project has 39 pytest tests, using made-up
   data and temporary files so they never touch real listings or buyer details.
-- Privacy is part of the design. The assistant asks for POPIA consent before taking a buyer's name and number, it treates unclear answers as "no", and keeps leads and the API key out of the pubic repo
+- Privacy is part of the design. The assistant asks for POPIA consent before taking a buyer's name and number, it treats unclear answers as "no", and keeps leads and the API key out of the public repo
 - Reading a traceback from the bottom up to find the real cause, like a number
   from input() still being text.
 
