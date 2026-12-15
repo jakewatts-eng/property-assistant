@@ -33,7 +33,7 @@ while bedrooms is None:
     if bedrooms is None:
         print("Sorry I couldn't read that, please enter a number of bedrooms")
 
-listings = load_listings("data/listings.csv")
+listings = load_listings("data/joburg_sample_listings.csv")
 
 matches = find_matches(listings, budget, suburb, bedrooms)
 matches = top_matches(matches)
