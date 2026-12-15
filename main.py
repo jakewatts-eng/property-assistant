@@ -38,9 +38,9 @@ listings = load_listings("data/listings.csv")
 matches = find_matches(listings, budget, suburb, bedrooms)
 matches = top_matches(matches)
 if matches:
-    reply = "Only R850000!"
+    #reply = "Only R850000!"
     print(len(matches), "matches")
-    #reply = describe_matches(matches, budget, suburb, bedrooms)
+    reply = describe_matches(matches, budget, suburb, bedrooms)
     response = ("Thank you for your enquiry."
     " The agent will get back to you shortly to confirm the details.")
     if reply and prices_are_valid(reply, matches, budget):

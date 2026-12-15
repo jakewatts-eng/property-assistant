@@ -1,9 +1,9 @@
 # Property Assistant
 
-An AI assistant for real estate agents that replies to buyer's enquiries immediately, so agents don't lose buyers due to slow responses. It's currently a working console prototype.
+An AI assistant for real estate agents that replies to buyers' enquiries immediately, so agents don't lose buyers due to slow responses. It's currently a working console prototype.
 ## Why I built it
 
-Real estate agents are super busy business people and won't always be able to respond to the buyers enquiries straight away, which is why this tool was built to prevent the agents from losing early buyers and allowing the buyers responses immediately.
+Real estate agents are super busy business people and won't always be able to respond to the buyers enquiries straight away, which is why this tool was built to prevent the agents from losing early buyers and gives the buyers an answer straight away.
 
 ## What it does
 
