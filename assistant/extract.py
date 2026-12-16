@@ -1,5 +1,5 @@
 import json
-from parsing import parse_budget
+from assistant.parsing import parse_budget
 
 def parse_details(json_text):
     try:
@@ -10,5 +10,5 @@ def parse_details(json_text):
     if budget_text is None:
         budget = None
     else:
-        budget = parse_budget(budget)
+        budget = parse_budget(str(budget_text))
     return {"budget": budget}
