@@ -1,5 +1,5 @@
 import json
-from assistant.parsing import parse_budget
+from assistant.parsing import parse_budget, parse_bedrooms
 
 def parse_details(json_text):
     try:
@@ -7,8 +7,18 @@ def parse_details(json_text):
     except json.JSONDecodeError:
         return None
     budget_text = data.get("budget")
+    suburb_text = data.get("suburb")
+    bedrooms_text = data.get("bedrooms")
     if budget_text is None:
         budget = None
     else:
         budget = parse_budget(str(budget_text))
-    return {"budget": budget}
+    if not suburb_text:
+        suburb = None
+    else:
+        suburb = str(suburb_text).strip()
+    if bedrooms_text is None:
+        bedrooms = None
+    else:
+        bedrooms = parse_bedrooms(str(bedrooms_text))
+    return {"budget": budget, "suburb":suburb, "bedrooms":bedrooms}
