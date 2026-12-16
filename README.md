@@ -7,7 +7,7 @@ An AI assistant for real estate agents that replies to buyers' enquiries immedia
 
 ## Why I built it
 
-Estate agents are busy and can't always reply to an enquiry straight away. A buyer who waits often moves on to another agent. This assistant answers in seconds, any time of day, and hands serious buyers to the agent with their consent.
+Real estate agents are frequently busy and can't always reply to an enquiry straight away. A buyer who waits often moves on to another agent. This assistant answers in seconds, any time of day, and hands serious buyers to the agent with their consent.
 
 ## What it does
 
