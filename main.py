@@ -1,7 +1,7 @@
 from assistant.listings import load_listings
 from assistant.parsing import parse_budget, parse_bedrooms, is_yes
 from assistant.search import find_matches,top_matches
-from assistant.ai import describe_matches
+from assistant.ai import describe_matches,extract_details
 from assistant.guard import prices_are_valid
 from assistant.lead import save_lead
 
@@ -20,14 +20,22 @@ def handover(suburb, bedrooms, budget):
     else:
         print("No problem, we haven't saved any of your details. Feel free to ask again any time.")
 
-budget = None
+message = input("Hi! What kind of property are you looking for? ")
+details = extract_details(message)
+
+if details is None:
+    details = {"budget": None, "suburb": None, "bedrooms": None}
+
+budget = details["budget"]
 while budget is None:
     budget = parse_budget(input("What's your budget? "))
     if budget is None:
         print("Sorry I couldn't read that, please enter a correct budget")
 
-suburb = input("What suburb are you looking for? ")
-bedrooms = None
+suburb = details["suburb"]
+if suburb is None:
+    suburb = input("What suburb are you looking for? ")
+bedrooms = details["bedrooms"]
 while bedrooms is None:
     bedrooms = parse_bedrooms(input("How many bedrooms are you looking for? "))
     if bedrooms is None:

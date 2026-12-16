@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from google import genai
-
+from assistant.extract import parse_details
+from google.genai import types
 def build_prompt(matches, budget, suburb, bedrooms):
     prompt = f"Buyer wants: {bedrooms}+ bedrooms in {suburb}, budget R{budget:,}.\n"
     prompt += "Matching listings:\n"
@@ -11,7 +12,7 @@ def build_prompt(matches, budget, suburb, bedrooms):
     return prompt
 
 load_dotenv()
-client = genai.Client()
+client = genai.Client(http_options=types.HttpOptions(timeout=60_000))
 
 SYSTEM_RULES = """
 You are a friendly assistant for a South African estate agent, replying to a buyer's enquiry on the agent's behalf.
@@ -24,12 +25,40 @@ End by offering to book a viewing with the agent.
 Use South African English (for example "flat", "estate agent", "suburb"). Be warm and professional. Do not use emoji.
 """
 
+JSON_EXTRACT_RULES = """
+You read a buyer's message to a South African estate agent and pull out their search details.
+Reply with ONLY a JSON object. No other text, no explanation, no markdown, no code fences.
+Use exactly these three keys: "budget", "suburb", "bedrooms".
+- budget: the buyer's maximum price, copied as they wrote it, e.g. "R1,4mil" or "950k".
+- suburb: the suburb name only, e.g. "Parkhurst".
+- bedrooms: the minimum number of bedrooms as a whole number, e.g. 2.
+If the buyer does not clearly give one of these, use null for that key. Never guess.
+Always include all three keys.
+Example: "Hi, looking for a 2 bed in Parkhurst under R1.4m" ->
+{"budget": "R1.4m", "suburb": "Parkhurst", "bedrooms": 2}
+"""
+
 def describe_matches(matches, budget, suburb, bedrooms):
     prompt = build_prompt(matches, budget, suburb, bedrooms)
-    reply = client.interactions.create(
-        model="gemini-3.5-flash",
-        system_instruction=SYSTEM_RULES,
-        input=prompt,
-        store=False,
-    )
+    try:
+        reply = client.interactions.create(
+            model="gemini-3.5-flash",
+            system_instruction=SYSTEM_RULES,
+            input=prompt,
+            store=False,
+        )
+    except Exception as error:
+        return None
     return reply.output_text
+
+def extract_details(message):
+    try:
+        reply = client.interactions.create(
+            model="gemini-3.5-flash",
+            system_instruction=JSON_EXTRACT_RULES,
+            input=message,
+            store=False
+        )
+    except Exception as error:
+        return None
+    return parse_details(reply.output_text)
