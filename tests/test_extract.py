@@ -26,3 +26,15 @@ def test_bedrooms_is_parsed():
 def test_missing_bedrooms_gives_none():
     result = parse_details('{"budget": "R1,4mil", "suburb": "Parkhurst"}')
     assert result["bedrooms"] is None
+
+def test_pets_is_parsed():
+    result = parse_details('{"budget": "R1,4mil", "suburb": "Parkhurst", "bedrooms": 2, "pets": true}')
+    assert result["pets"] is True
+
+def test_no_pets_is_parsed():
+    result = parse_details('{"budget": "R1,4mil", "suburb": "Parkhurst", "bedrooms": 2, "pets": false}')
+    assert result["pets"] is False
+
+def test_no_pets_entered_is_parsed():
+    result = parse_details('{"budget": "R1,4mil", "suburb": "Parkhurst", "bedrooms": 2}')
+    assert result["pets"] is False

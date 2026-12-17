@@ -9,6 +9,7 @@ def parse_details(json_text):
     budget_text = data.get("budget")
     suburb_text = data.get("suburb")
     bedrooms_text = data.get("bedrooms")
+    pets_text = data.get("pets")
     if budget_text is None:
         budget = None
     else:
@@ -21,4 +22,8 @@ def parse_details(json_text):
         bedrooms = None
     else:
         bedrooms = parse_bedrooms(str(bedrooms_text))
-    return {"budget": budget, "suburb":suburb, "bedrooms":bedrooms}
+    if pets_text is True:
+        pets_needed = True
+    else:
+        pets_needed = False
+    return {"budget":budget, "suburb":suburb, "bedrooms":bedrooms, "pets":pets_needed}
