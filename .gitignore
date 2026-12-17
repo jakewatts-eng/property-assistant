@@ -223,3 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 data/leads.csv
+
+# macOS and scratch files
+.DS_Store
+try_ai.py
