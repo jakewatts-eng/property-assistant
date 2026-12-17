@@ -23,9 +23,9 @@ This is Jake Watts' CS50x final project and a portfolio piece, not a business ye
 main.py                     console flow: asks, matches, describes, books
 assistant/__init__.py
 assistant/listings.py       load_listings(path) reads the CSV
-assistant/search.py         find_matches(...), by_price, top_matches(matches, count=3)
+assistant/search.py         find_matches(..., needs_pets=False), by_price, top_matches(matches, count=3)
 assistant/parsing.py        parse_budget, parse_bedrooms, is_yes
-assistant/extract.py        parse_details(json_text) turns AI JSON into a dict
+assistant/extract.py        parse_details(json_text) turns AI JSON into a dict (budget, suburb, bedrooms, pets)
 assistant/ai.py             MODEL, call_ai (retries once), describe_matches, extract_details
 assistant/guard.py          find_prices, prices_are_valid(reply, matches, budget)
 assistant/lead.py           save_lead(path, ...) appends to data/leads.csv
@@ -42,9 +42,11 @@ docs/demo.png               demo screenshot shown in the README
 
 Steps 1 to 7 are done: loading and filtering listings, budget and bedroom parsing with South African formats (R, commas as decimals, k/m/mil/million), top three ranking, the Gemini description with South African system rules, the price guard that rejects any reply containing a price not in the matches, the console chat loop, POPIA consent, and lead saving. Step 7 added free-text enquiries: the AI returns JSON for budget, suburb and bedrooms, and the code only asks for whatever came back missing.
 
-There are 46 passing tests. Run them with `python3 -m pytest` and the program with `python3 main.py`. The README shows a demo screenshot (`docs/demo.png`) of a full run: a free-text Bryanston enquiry, two matches, and a viewing booked.
+There are 50 passing tests. Run them with `python3 -m pytest` and the program with `python3 main.py`. The README shows a demo screenshot (`docs/demo.png`) of a full run: a free-text Bryanston enquiry, two matches, and a viewing booked.
 
-**Next step is step 8:** the AI also picks up extra wishes such as pets or a view, pets filter on the `pet_friendly` column, and the assistant records which listing the buyer wants to see.
+Step 8a-8c (pets) done on 17 December: the AI's JSON now has a `pets` key (true/false), `parse_details` returns `pets` as True or False (never None), `find_matches` takes `needs_pets=False` and keeps only `pet_friendly == "yes"` listings when it is True, and `build_prompt`/`describe_matches` take `pets=False` so the reply mentions pet-friendliness. In `main.py` the fallback dict (when the AI fails) has `"pets": None`, and only then does it ask "Do you need a pet-friendly place?" using `is_yes`. Tested with the Bryanston dog message: only FAKE-JHB-010 returned.
+
+**Next step is step 8d:** record which listing the buyer wants to view (ask which one when there are several, save its `listing_id` with the lead). Small tidy-ups waiting: "1 matches" should read "1 match", a space is missing before "The buyer has a pet" in `build_prompt`, and the lead could also save `pets`.
 
 ## Fixed: first AI call timing out (17 December)
 

@@ -24,7 +24,7 @@ message = input("Hi! What kind of property are you looking for? ")
 details = extract_details(message)
 
 if details is None:
-    details = {"budget": None, "suburb": None, "bedrooms": None}
+    details = {"budget": None, "suburb": None, "bedrooms": None, "pets": None}
 
 budget = details["budget"]
 while budget is None:
@@ -40,15 +40,18 @@ while bedrooms is None:
     bedrooms = parse_bedrooms(input("How many bedrooms are you looking for? "))
     if bedrooms is None:
         print("Sorry I couldn't read that, please enter a number of bedrooms")
+pets = details["pets"]
+if pets is None:
+    pets = is_yes(input("Do you need a pet-friendly place? "))
 
 listings = load_listings("data/joburg_sample_listings.csv")
 
-matches = find_matches(listings, budget, suburb, bedrooms)
+matches = find_matches(listings, budget, suburb, bedrooms, needs_pets=pets)
 matches = top_matches(matches)
 if matches:
     #reply = "Only R850000!"
-    print(len(matches), "matches")
-    reply = describe_matches(matches, budget, suburb, bedrooms)
+    #print(len(matches), "matches")
+    reply = describe_matches(matches, budget, suburb, bedrooms, pets)
     response = ("Thank you for your enquiry."
     " The agent will get back to you shortly to confirm the details.")
     if reply and prices_are_valid(reply, matches, budget):

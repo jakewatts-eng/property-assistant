@@ -23,19 +23,23 @@ Use South African English (for example "flat", "estate agent", "suburb"). Be war
 JSON_EXTRACT_RULES = """
 You read a buyer's message to a South African estate agent and pull out their search details.
 Reply with ONLY a JSON object. No other text, no explanation, no markdown, no code fences.
-Use exactly these three keys: "budget", "suburb", "bedrooms".
+Use exactly these four keys: "budget", "suburb", "bedrooms", "pets".
 - budget: the buyer's maximum price, copied as they wrote it, e.g. "R1,4mil" or "950k".
 - suburb: the suburb name only, e.g. "Parkhurst".
 - bedrooms: the minimum number of bedrooms as a whole number, e.g. 2.
-If the buyer does not clearly give one of these, use null for that key. Never guess.
-Always include all three keys.
-Example: "Hi, looking for a 2 bed in Parkhurst under R1.4m" ->
-{"budget": "R1.4m", "suburb": "Parkhurst", "bedrooms": 2}
+- pets: true if the buyer says they have a pet or need a pet-friendly place, otherwise false.
+If the buyer does not clearly give the budget, suburb or bedrooms, use null for that key. Never guess.
+Always include all four keys.
+Example: "Hi, looking for a 2 bed in Parkhurst under R1.4m, we have a cat" ->
+{"budget": "R1.4m", "suburb": "Parkhurst", "bedrooms": 2, "pets": true}
 """
 
 
-def build_prompt(matches, budget, suburb, bedrooms):
-    prompt = f"Buyer wants: {bedrooms}+ bedrooms in {suburb}, budget R{budget:,}.\n"
+def build_prompt(matches, budget, suburb, bedrooms, pets=False):
+    prompt = f"Buyer wants: {bedrooms}+ bedrooms in {suburb}, budget R{budget:,}."
+    if pets:
+        prompt+=" The buyer has a pet and needs a pet-friendly place."
+    prompt+="\n"
     prompt += "Matching listings:\n"
     for listing in matches:
         price = int(listing["price_zar"])
@@ -59,8 +63,8 @@ def call_ai(rules, text):
     return None
 
 
-def describe_matches(matches, budget, suburb, bedrooms):
-    prompt = build_prompt(matches, budget, suburb, bedrooms)
+def describe_matches(matches, budget, suburb, bedrooms, pets=False):
+    prompt = build_prompt(matches, budget, suburb, bedrooms, pets)
     reply = call_ai(SYSTEM_RULES, prompt)
     if reply is None:
         return None
