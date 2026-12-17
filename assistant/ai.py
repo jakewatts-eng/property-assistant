@@ -1,18 +1,13 @@
 from dotenv import load_dotenv
 from google import genai
-from assistant.extract import parse_details
 from google.genai import types
-def build_prompt(matches, budget, suburb, bedrooms):
-    prompt = f"Buyer wants: {bedrooms}+ bedrooms in {suburb}, budget R{budget:,}.\n"
-    prompt += "Matching listings:\n"
-    for listing in matches:
-        price = int(listing["price_zar"])
-        prompt += f"- {listing['listing_id']}: {listing['bedrooms']}-bed {listing['property_type']} in {listing['suburb']}, R{price:,}. {listing['description']}\n"
-
-    return prompt
+from assistant.extract import parse_details
+import time
 
 load_dotenv()
 client = genai.Client(http_options=types.HttpOptions(timeout=60_000))
+
+MODEL = "gemini-3.6-flash"
 
 SYSTEM_RULES = """
 You are a friendly assistant for a South African estate agent, replying to a buyer's enquiry on the agent's behalf.
@@ -38,27 +33,42 @@ Example: "Hi, looking for a 2 bed in Parkhurst under R1.4m" ->
 {"budget": "R1.4m", "suburb": "Parkhurst", "bedrooms": 2}
 """
 
+
+def build_prompt(matches, budget, suburb, bedrooms):
+    prompt = f"Buyer wants: {bedrooms}+ bedrooms in {suburb}, budget R{budget:,}.\n"
+    prompt += "Matching listings:\n"
+    for listing in matches:
+        price = int(listing["price_zar"])
+        prompt += f"- {listing['listing_id']}: {listing['bedrooms']}-bed {listing['property_type']} in {listing['suburb']}, R{price:,}. {listing['description']}\n"
+    return prompt
+
+
+def call_ai(rules, text):
+    for attempt in range(2):
+        try:
+            return client.interactions.create(
+                model=MODEL,
+                system_instruction=rules,
+                input=text,
+                store=False,
+            )
+        except Exception as error:
+            print("AI error:", error)
+            if attempt == 0:
+                time.sleep(2)
+    return None
+
+
 def describe_matches(matches, budget, suburb, bedrooms):
     prompt = build_prompt(matches, budget, suburb, bedrooms)
-    try:
-        reply = client.interactions.create(
-            model="gemini-3.5-flash",
-            system_instruction=SYSTEM_RULES,
-            input=prompt,
-            store=False,
-        )
-    except Exception as error:
+    reply = call_ai(SYSTEM_RULES, prompt)
+    if reply is None:
         return None
     return reply.output_text
 
+
 def extract_details(message):
-    try:
-        reply = client.interactions.create(
-            model="gemini-3.5-flash",
-            system_instruction=JSON_EXTRACT_RULES,
-            input=message,
-            store=False
-        )
-    except Exception as error:
+    reply = call_ai(JSON_EXTRACT_RULES, message)
+    if reply is None:
         return None
     return parse_details(reply.output_text)
