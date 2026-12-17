@@ -28,6 +28,11 @@ def test_suburb_ignores_case_and_spaces():
     ids = [listing["listing_id"] for listing in results]
     assert ids == ["FAKE-001", "FAKE-010"]
 
+def test_hatfield_two_beds_needs_pets():
+    results = find_matches(listings, 1100000, "Hatfield", 2, needs_pets=True)
+    ids = [listing["listing_id"] for listing in results]
+    assert ids == ["FAKE-010"]
+
 FOUR_LISTINGS = [
     {"listing_id": "A", "price_zar": "1200000"},
     {"listing_id": "B", "price_zar": "800000"},
@@ -54,3 +59,4 @@ def test_top_matches_fewer_than_three():
 
 def test_top_matches_empty():
     assert top_matches([]) == []
+
