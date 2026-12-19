@@ -2,7 +2,7 @@
 
 An AI assistant for real estate agents that replies to buyers' enquiries immediately, so agents don't lose buyers due to slow responses.
 
-**Built with:** Python, Google Gemini API, pytest  
+**Built with:** Python, Google Gemini API, pytest, and an AI coding assistant  
 **Status:** working console prototype, 46 tests passing. WhatsApp version next.
 
 ![A buyer's message and the assistant's reply](docs/demo.png)
@@ -10,6 +10,10 @@ An AI assistant for real estate agents that replies to buyers' enquiries immedia
 ## Why I built it
 
 Real estate agents are frequently busy and can't always reply to an enquiry straight away. A buyer who waits often moves on to another agent. This assistant answers in seconds, any time of day, and hands serious buyers to the agent with their consent.
+
+## How this was built
+
+I built this project with substantial help from an AI coding assistant. I decided what the assistant should do, chose how it should behave, specified the rule that every price in a reply must be checked against the real listing data, and I tested and debugged it until it worked. A large part of the code itself was written with AI assistance rather than from my own knowledge, and I am still learning Python properly through CS50x. I am saying so plainly because I would rather be trusted than look impressive.
 
 ## What it does
 
