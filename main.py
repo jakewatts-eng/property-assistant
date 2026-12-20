@@ -4,6 +4,7 @@ from assistant.search import find_matches,top_matches
 from assistant.ai import describe_matches,extract_details
 from assistant.guard import prices_are_valid
 from assistant.lead import save_lead
+from assistant.choice import choose_listing
 
 CONSENT_QUESTION = (
     "To pass your enquiry on, I need your name and phone number. "
@@ -11,11 +12,11 @@ CONSENT_QUESTION = (
     "about properties, and you can ask for them to be deleted at any time. "
     "Is that OK? ")
 
-def handover(suburb, bedrooms, budget):
+def handover(suburb, bedrooms, budget, listing_id=""):
     if is_yes(input(CONSENT_QUESTION)):
         name = input("Please enter your name: ")
         number = input("Please enter your number: ")
-        save_lead("data/leads.csv", name, number, suburb, bedrooms, budget)
+        save_lead("data/leads.csv", name, number, suburb, bedrooms, budget, listing_id)
         print("Thank you, the agent will be in touch shortly.")
     else:
         print("No problem, we haven't saved any of your details. Feel free to ask again any time.")
@@ -58,8 +59,17 @@ if matches:
         response = reply
 
     print(response)
+    for position, listing in enumerate(matches, start=1):
+        print(f"{position}. {listing['suburb']}, R{int(listing['price_zar']):,}, {listing['bedrooms']}, pet friendly: {listing['pet_friendly']}")
+    
     if is_yes(input("Would you like to book a viewing with the agent? ")):
-        handover(suburb, bedrooms, budget)
+        listing = None
+        while listing is None:
+            listing = choose_listing(input("Which one would you like to view? "), matches)
+            if listing is None:
+                print("Sorry, I couldn't tell which one you meant. You can give me the number or the listing id.")
+        handover(suburb, bedrooms, budget, listing["listing_id"])
+
     else:
         print("No problem, we haven't saved any of your details." \
             " Feel free to ask again any time.")

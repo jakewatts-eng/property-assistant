@@ -11,8 +11,8 @@ def test_new_file_gets_headings(tmp_path):
     path = tmp_path / "leads.csv"
     save_lead(path, "Thabo", "0821234567", "Hatfield", 2, 900000)
     rows = read_rows(path)
-    assert rows[0] == ["name", "phone", "suburb", "bedrooms", "budget"]
-    assert rows[1] == ["Thabo", "0821234567", "Hatfield", "2", "900000"]
+    assert rows[0] == ["name", "phone", "suburb", "bedrooms", "budget", "listing_id"]
+    assert rows[1] == ["Thabo", "0821234567", "Hatfield", "2", "900000", ""]
     assert len(rows) == 2
 
 
