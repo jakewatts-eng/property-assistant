@@ -1,16 +1,16 @@
-listing_id,status,property_type,suburb,price_zar,bedrooms,bathrooms,parking,size_m2,pet_friendly,levies_zar,description,listing_url
-FAKE-001,available,flat,Hatfield,895000,2,1,1,62,no,1850,Second-floor flat a 7 minute walk from UP main campus. Open-plan kitchen and balcony. 24-hour security.,
-FAKE-002,available,flat,Hatfield,640000,1,1,1,38,no,1350,Bachelor-style one-bed close to the Gautrain station. Ideal first buy or student rental.,
-FAKE-003,under offer,flat,Hatfield,1150000,3,2,2,88,yes,2400,Rare 3-bed in a small complex with a garden. Good for sharing.,
-FAKE-004,available,townhouse,Brooklyn,1950000,3,2,2,140,yes,1600,Townhouse in a quiet complex near Brooklyn Mall. Private garden and double garage.,
-FAKE-005,available,house,Lynnwood,2850000,4,3,2,260,yes,0,Family home with pool and borehole. Walking distance to schools.,
-FAKE-006,available,flat,Sunnyside,520000,2,1,0,55,no,1200,Affordable 2-bed with city views. Street parking only.,
-FAKE-007,available,flat,Arcadia,610000,1,1,1,45,no,1100,Renovated 1-bed near embassies. Backup power in the building.,
-FAKE-008,sold,house,Menlo Park,3400000,4,2,3,310,yes,0,Character house on a big stand. Sold in November.,
-FAKE-009,available,townhouse,Garsfontein,1750000,3,2,2,128,yes,1450,Modern townhouse with solar geyser. Close to Menlyn.,
-FAKE-010,available,flat,Hatfield,1020000,2,2,1,74,yes,2100,Two-bed two-bath with fibre and a pet-friendly body corporate.,
-FAKE-011,available,house,Waterkloof,6200000,5,4,4,520,yes,0,Large home with staff quarters and inverter. Mountain views.,
-FAKE-012,available,flat,Brooklyn,1350000,2,2,1,80,no,1950,Luxury flat in a secure estate. Gym and pool in the complex.,
-FAKE-013,available,townhouse,Hatfield,1480000,3,2,2,110,no,1700,Three-bed walk-up townhouse a short drive from campus.,
-FAKE-014,available,flat,Lynnwood,980000,2,1,1,65,yes,1650,Ground-floor flat with a small garden. Near Lynnwood Bridge.,
-FAKE-015,under offer,house,Garsfontein,2350000,3,2,2,210,yes,0,Neat family home with a flatlet that can be rented out.,
+listing_id,status,property_type,suburb,price_zar,bedrooms,bathrooms,parking,size_m2,pet_friendly,levies_zar,description,listing_url,features
+FAKE-001,available,flat,Hatfield,895000,2,1,1,62,no,1850,Second-floor flat a 7 minute walk from UP main campus. Open-plan kitchen and balcony. 24-hour security.,,Balcony; Open-plan kitchen; 24-hour security
+FAKE-002,available,flat,Hatfield,640000,1,1,1,38,no,1350,Bachelor-style one-bed close to the Gautrain station. Ideal first buy or student rental.,,Near Gautrain; Secure parking
+FAKE-003,under offer,flat,Hatfield,1150000,3,2,2,88,yes,2400,Rare 3-bed in a small complex with a garden. Good for sharing.,,Garden; Small complex; Pet friendly
+FAKE-004,available,townhouse,Brooklyn,1950000,3,2,2,140,yes,1600,Townhouse in a quiet complex near Brooklyn Mall. Private garden and double garage.,,Private garden; Double garage; Quiet complex
+FAKE-005,available,house,Lynnwood,2850000,4,3,2,260,yes,0,Family home with pool and borehole. Walking distance to schools.,,Pool; Borehole; Near schools
+FAKE-006,available,flat,Sunnyside,520000,2,1,0,55,no,1200,Affordable 2-bed with city views. Street parking only.,,City views
+FAKE-007,available,flat,Arcadia,610000,1,1,1,45,no,1100,Renovated 1-bed near embassies. Backup power in the building.,,Recently renovated; Backup power
+FAKE-008,sold,house,Menlo Park,3400000,4,2,3,310,yes,0,Character house on a big stand. Sold in November.,,Large stand; Character home
+FAKE-009,available,townhouse,Garsfontein,1750000,3,2,2,128,yes,1450,Modern townhouse with solar geyser. Close to Menlyn.,,Solar geyser; Near Menlyn
+FAKE-010,available,flat,Hatfield,1020000,2,2,1,74,yes,2100,Two-bed two-bath with fibre and a pet-friendly body corporate.,,Fibre ready; Pet friendly
+FAKE-011,available,house,Waterkloof,6200000,5,4,4,520,yes,0,Large home with staff quarters and inverter. Mountain views.,,Staff quarters; Inverter; Mountain views
+FAKE-012,available,flat,Brooklyn,1350000,2,2,1,80,no,1950,Luxury flat in a secure estate. Gym and pool in the complex.,,Gym; Pool; Secure estate
+FAKE-013,available,townhouse,Hatfield,1480000,3,2,2,110,no,1700,Three-bed walk-up townhouse a short drive from campus.,,Near campus
+FAKE-014,available,flat,Lynnwood,980000,2,1,1,65,yes,1650,Ground-floor flat with a small garden. Near Lynnwood Bridge.,,Ground floor; Small garden; Pet friendly
+FAKE-015,under offer,house,Garsfontein,2350000,3,2,2,210,yes,0,Neat family home with a flatlet that can be rented out.,,Flatlet; Rental income

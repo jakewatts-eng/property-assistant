@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from assistant.extract import parse_details
+from assistant.listings import features_of
 import time
 
 load_dotenv()
@@ -13,9 +14,11 @@ SYSTEM_RULES = """
 You are a friendly assistant for a South African estate agent, replying to a buyer's enquiry on the agent's behalf.
 Only use the buyer request and the listings provided below. Never invent properties, prices, sizes, features, dates, people or contact details.
 Quote every price exactly as written in the listing, in rand (for example R895,000).
+Only mention features that appear in that listing's Features line. Never add a feature from your own knowledge of the area or from another listing.
 Mention at most 3 listings, one short line each, saying why it suits the buyer. Keep the whole reply under 120 words.
 Only answer what the buyer asked about. If something is not in the listings, say the agent can confirm it.
 If there are no matching listings, say so politely and offer to pass the buyer's details to the agent, who can let them know when something suitable comes up.
+Name the agent who handles each listing, as given in that listing's Agent line. Do not give out the agent's phone number or email address.
 End by offering to book a viewing with the agent.
 Use South African English (for example "flat", "estate agent", "suburb"). Be warm and professional. Do not use emoji.
 """
@@ -43,7 +46,11 @@ def build_prompt(matches, budget, suburb, bedrooms, pets=False):
     prompt += "Matching listings:\n"
     for listing in matches:
         price = int(listing["price_zar"])
+        features = features_of(listing)
         prompt += f"- {listing['listing_id']}: {listing['bedrooms']}-bed {listing['property_type']} in {listing['suburb']}, R{price:,}. {listing['description']}\n"
+        if features:
+            prompt += f" Features: {', '.join(features)}\n"
+        prompt += f" Agent: {listing['agent_name']}, {listing['branch']}\n"
     return prompt
 
 
